@@ -1,0 +1,34 @@
+#include<bits/stdc++.h>
+
+using namespace std;
+
+#define ll long long
+
+int n, k, X[100] = {0};
+
+void Try(int i){
+	for(int j=0; j<=1; j++){
+		X[i] = j;
+		if(i == n){
+			int cnt = 0;
+			for(int i=1; i<=n; i++){
+				if(X[i] == 1) cnt++;
+			}
+			if(cnt == k){
+				for(int i=1; i<=n; i++){
+					cout << X[i];
+				}
+				cout << endl;
+			}
+		}
+		else Try(i+1);
+	}
+}
+
+int main(){
+	int t; cin >> t;
+	while(t--){
+		cin >> n >> k;
+		Try(1);
+	}
+}
